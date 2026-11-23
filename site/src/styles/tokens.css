@@ -1,0 +1,32 @@
+:root {
+  --marino: #0b2545;
+  --ceruleo: #0a6fa8;
+  --ceruleo-hover: #085a89;
+  --destello: #26c6da;
+  --esmalte: #f6fafb;
+  --pizarra: #4a5f73;
+  --urgencia: #b42318;
+  --urgencia-hover: #921c13;
+  --blanco: #ffffff;
+  --linea: #d7e3ea;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Trebuchet MS', sans-serif;
+  --font-text: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+
+  --step-h1: clamp(2.5rem, 6vw, 4.25rem);
+  --step-h2: clamp(1.75rem, 3.5vw, 2.5rem);
+  --step-h3: 1.25rem;
+  --step-body: 1.125rem;
+  --step-small: 0.9375rem;
+
+  --radius: 12px;
+  --radius-pill: 999px;
+  --gutter: 1.25rem;
+  --section-space: clamp(4rem, 9vw, 7rem);
+  --container: 72rem;
+  --bar-height: 3.5rem;
+}
+
+@media (min-width: 64rem) {
+  :root { --gutter: 3rem; }
+}

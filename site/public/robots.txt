@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chilsbel.pages.dev/sitemap-index.xml
