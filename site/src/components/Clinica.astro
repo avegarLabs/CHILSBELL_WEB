@@ -1,0 +1,42 @@
+---
+import { clinic } from '../data/clinic';
+const principles = [
+  { title: 'Te explicamos antes de empezar', text: 'Sabrás qué vamos a hacer, cuántas sesiones necesitas y qué alternativas tienes.' },
+  { title: 'Instrumental esterilizado en cada paciente', text: 'Autoclave, material desechable y protocolos de bioseguridad en cada consulta.' },
+  { title: 'Anestesia local y técnica cuidadosa', text: 'Trabajamos despacio y paramos cuando lo necesites.' },
+];
+---
+<section id="clinica" class="section clinica">
+  <div class="container">
+    <h2>Cómo trabajamos</h2>
+    <ul class="clinica__principles">
+      {principles.map((p) => (
+        <li><h3>{p.title}</h3><p>{p.text}</p></li>
+      ))}
+    </ul>
+
+    {clinic.team.length > 0 && (
+      <>
+        <h3 class="clinica__team-title">Quién te atiende</h3>
+        <ul class="clinica__team">
+          {clinic.team.map((m) => <li><strong>{m.name}</strong><span>{m.role}</span></li>)}
+        </ul>
+      </>
+    )}
+  </div>
+</section>
+
+<style>
+  .clinica { background: var(--blanco); }
+  .clinica__principles { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  .clinica__principles li { padding-left: 1.25rem; border-left: 3px solid var(--destello); }
+  .clinica__principles p { color: var(--pizarra); margin-top: 0.5rem; }
+  .clinica__team-title { margin-top: 3.5rem; }
+  .clinica__team { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  .clinica__team li { display: grid; }
+  .clinica__team span { color: var(--pizarra); font-size: var(--step-small); }
+  @media (min-width: 64rem) {
+    .clinica__principles { grid-template-columns: repeat(3, 1fr); }
+    .clinica__team { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

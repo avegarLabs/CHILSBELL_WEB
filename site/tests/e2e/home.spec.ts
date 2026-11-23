@@ -54,3 +54,12 @@ test('urgencias: botón de llamada en rojo de urgencia', async ({ page }) => {
   await expect(btn).toHaveAttribute('href', 'tel:+5354668207');
   await expect(btn).toHaveCSS('background-color', 'rgb(180, 35, 24)');
 });
+
+test('la clínica y preguntas frecuentes existen y el FAQ es desplegable', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#clinica h2')).toHaveText('Cómo trabajamos');
+  const faq = page.locator('#preguntas details');
+  expect(await faq.count()).toBeGreaterThanOrEqual(4);
+  await faq.first().locator('summary').click();
+  await expect(faq.first()).toHaveAttribute('open', '');
+});

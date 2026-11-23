@@ -1,0 +1,30 @@
+---
+const faqs = [
+  { q: '¿Cuánto cuesta un tratamiento?', a: 'Depende del estado de cada diente. En la primera consulta revisamos tu boca y te damos el presupuesto antes de empezar.' },
+  { q: '¿Duele?', a: 'Usamos anestesia local en los tratamientos que lo requieren. Puedes pedirnos parar en cualquier momento.' },
+  { q: '¿Cuántas sesiones necesito?', a: 'Una limpieza o una resina suelen hacerse en una sesión. Endodoncia, carillas y ortodoncia necesitan varias; te lo decimos el primer día.' },
+  { q: '¿Atienden a niños?', a: 'Sí. Escríbenos indicando la edad para reservar el tiempo adecuado.' },
+  { q: '¿Qué hago si tengo dolor fuera de horario?', a: 'Llámanos. Si no respondemos al momento, deja un mensaje de WhatsApp y te contestamos en cuanto podamos.' },
+];
+---
+<section id="preguntas" class="section">
+  <div class="container faq">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { display: grid; gap: 2rem; }
+  details { border-bottom: 1px solid var(--linea); }
+  summary { padding: 1.125rem 0; font-weight: 700; cursor: pointer; }
+  details p { padding-bottom: 1.25rem; color: var(--pizarra); }
+  @media (min-width: 64rem) { .faq { grid-template-columns: 1fr 2fr; } }
+</style>
