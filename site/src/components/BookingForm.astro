@@ -1,0 +1,76 @@
+---
+import { allTreatments } from '../data/treatments';
+import { clinic } from '../data/clinic';
+import { formatPhone, telHref } from '../lib/phone';
+const today = new Date().toISOString().slice(0, 10);
+---
+<section id="cita" class="section">
+  <div class="container booking">
+    <div>
+      <h2>Pedir cita</h2>
+      <p class="lede">Rellena esto y se abrirá WhatsApp con el mensaje listo para enviar. Confirmamos el horario por ahí. No guardamos tus datos en esta web.</p>
+      <p class="lede">¿Prefieres hablar? <a href={telHref(clinic.phones[0])}>{formatPhone(clinic.phones[0])}</a></p>
+    </div>
+
+    <form id="booking" class="booking__form" data-whatsapp={clinic.whatsapp}>
+      <div class="field">
+        <label for="f-name">Tu nombre</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="f-treatment">Tratamiento</label>
+        <select id="f-treatment" name="treatment">
+          <option value="Revisión general">Revisión general / no lo sé</option>
+          {allTreatments().map((t) => <option value={t.name}>{t.name}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-date">Día que prefieres (opcional)</label>
+        <input id="f-date" name="date" type="date" min={today} />
+      </div>
+      <div class="field field--wide">
+        <label for="f-note">Algo que debamos saber (opcional)</label>
+        <textarea id="f-note" name="note" rows="3" maxlength="300"></textarea>
+      </div>
+      <button class="btn btn--primary field--wide" type="submit">Pedir cita por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { buildBookingMessage, whatsappUrl } from '../lib/whatsapp';
+
+  const form = document.getElementById('booking') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const message = buildBookingMessage({
+      name: String(data.get('name') ?? ''),
+      treatment: String(data.get('treatment') ?? ''),
+      preferredDate: String(data.get('date') ?? '') || undefined,
+      note: String(data.get('note') ?? ''),
+    });
+    window.location.href = whatsappUrl(form.dataset.whatsapp!, message);
+  });
+</script>
+
+<style>
+  .booking { display: grid; gap: 2.5rem; }
+  .booking__form { display: grid; gap: 1.25rem; background: var(--blanco); padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: var(--radius); border: 1px solid var(--linea); }
+  .field { display: grid; gap: 0.5rem; }
+  .field label { font-weight: 700; }
+  .field input, .field select, .field textarea {
+    font: inherit; color: var(--marino); background: var(--blanco);
+    min-height: 3rem; padding: 0.625rem 0.875rem; border: 1.5px solid #9fb6c6; border-radius: 10px;
+  }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+    outline: 3px solid rgb(10 111 168 / 0.35); outline-offset: 0; border-color: var(--ceruleo);
+  }
+  .field input:user-invalid { border-color: var(--urgencia); }
+  @media (min-width: 48rem) {
+    .booking__form { grid-template-columns: 1fr 1fr; }
+    .field--wide { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64rem) { .booking { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+</style>
