@@ -27,3 +27,12 @@ test('no carga Tailwind CDN ni imágenes de Stitch', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   expect(external).toEqual([]);
 });
+
+test('hero: un solo h1 y dos acciones directas', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText('Clínica estomatológica CHILSBEL');
+  const hero = page.locator('#inicio');
+  await expect(hero.getByRole('link', { name: 'Pedir cita por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/5354668207/);
+  await expect(hero.getByRole('link', { name: /Llamar al 5466 8207/ })).toHaveAttribute('href', 'tel:+5354668207');
+});

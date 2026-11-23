@@ -1,13 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import ToothMask from '../components/ToothMask.astro';
 import UrgencyBar from '../components/UrgencyBar.astro';
 import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 ---
 <Base
   title="Clínica estomatológica CHILSBEL · Odontología general y estética"
   description="Limpiezas, resinas, blanqueamiento, carillas, endodoncia, ortodoncia y urgencias por dolor. Pide cita por WhatsApp o llama al 5466 8207."
 >
+  <ToothMask />
   <UrgencyBar />
   <Header />
-  <main id="main"></main>
+  <main id="main">
+    <Hero />
+  </main>
 </Base>

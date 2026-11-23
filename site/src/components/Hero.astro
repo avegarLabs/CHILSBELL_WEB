@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/clinica-instrumental.jpg';
+import { clinic } from '../data/clinic';
+import { whatsappUrl } from '../lib/whatsapp';
+import { formatPhone, telHref } from '../lib/phone';
+const main = clinic.phones[0];
+---
+<section id="inicio" class="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1>Clínica estomatológica CHILSBEL</h1>
+      <p class="hero__lede">{clinic.tagline}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={whatsappUrl(clinic.whatsapp, 'Hola, quisiera pedir una cita.')}>Pedir cita por WhatsApp</a>
+        <a class="btn btn--ghost" href={telHref(main)}>Llamar al {formatPhone(main)}</a>
+      </div>
+      {clinic.hours.length > 0 && (
+        <p class="hero__meta">{clinic.hours.map((h) => `${h.days}, ${h.opens}–${h.closes}`).join(' · ')}</p>
+      )}
+    </div>
+    <div class="hero__figure">
+      <span class="hero__halo" aria-hidden="true"></span>
+      <Image
+        class="tooth-clip"
+        src={photo}
+        alt="Gabinete de la clínica con instrumental esterilizado"
+        widths={[360, 560, 720]}
+        sizes="(min-width: 64rem) 34rem, 90vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(3rem, 8vw, 6rem); }
+  .hero__grid { display: grid; gap: 3rem; align-items: center; }
+  .hero__lede { font-size: 1.25rem; color: var(--pizarra); margin-top: 1.25rem; max-width: 34ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero__meta { margin-top: 1.25rem; font-size: var(--step-small); color: var(--pizarra); }
+  .hero__figure { position: relative; justify-self: center; width: min(100%, 34rem); aspect-ratio: 1 / 1.05; }
+  .hero__figure :global(img) { position: relative; width: 100%; height: 100%; object-fit: cover; }
+  /* El contorno cian desplazado repite la forma del logo: única "audacia" visual del sitio */
+  .hero__halo {
+    position: absolute; inset: 0; translate: 4% 4%;
+    background: var(--destello); opacity: 0.35; clip-path: url(#tooth);
+  }
+  @media (min-width: 64rem) {
+    .hero__grid { grid-template-columns: 1.1fr 1fr; }
+  }
+</style>
