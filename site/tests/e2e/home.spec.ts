@@ -63,3 +63,12 @@ test('la clínica y preguntas frecuentes existen y el FAQ es desplegable', async
   await faq.first().locator('summary').click();
   await expect(faq.first()).toHaveAttribute('open', '');
 });
+
+test('cómo llegar muestra alternativa si no hay dirección y el footer tiene año actual', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#llegar h2')).toHaveText('Cómo llegar');
+  await expect(page.locator('#llegar')).toContainText('Escríbenos y te indicamos cómo llegar');
+  await expect(page.locator('footer')).toContainText(String(new Date().getFullYear()));
+  await page.getByRole('link', { name: 'Privacidad' }).click();
+  await expect(page.locator('h1')).toHaveText('Privacidad');
+});

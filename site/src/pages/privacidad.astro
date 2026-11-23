@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { clinic } from '../data/clinic';
+---
+<Base title={`Privacidad · ${clinic.legalName}`} description="Qué datos usa esta web y para qué.">
+  <Header />
+  <main id="main" class="section">
+    <div class="container" style="display:grid;gap:1.25rem">
+      <h1>Privacidad</h1>
+      <p>Esta web no guarda datos personales. El formulario de cita solo redacta un mensaje y abre WhatsApp en tu dispositivo; tú decides si lo envías.</p>
+      <p>Lo que nos escribas por WhatsApp o nos digas por teléfono lo usamos únicamente para gestionar tu cita y tu atención.</p>
+      <p>No usamos cookies de publicidad ni de seguimiento.</p>
+      <p><a href="/">Volver al inicio</a></p>
+    </div>
+  </main>
+  <Footer />
+</Base>

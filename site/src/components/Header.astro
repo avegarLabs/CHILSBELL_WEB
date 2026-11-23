@@ -5,15 +5,15 @@ import { clinic } from '../data/clinic';
 import { whatsappUrl } from '../lib/whatsapp';
 
 const links = [
-  { href: '#tratamientos', label: 'Tratamientos' },
-  { href: '#clinica', label: 'La clínica' },
-  { href: '#preguntas', label: 'Preguntas' },
-  { href: '#llegar', label: 'Cómo llegar' },
+  { href: '/#tratamientos', label: 'Tratamientos' },
+  { href: '/#clinica', label: 'La clínica' },
+  { href: '/#preguntas', label: 'Preguntas' },
+  { href: '/#llegar', label: 'Cómo llegar' },
 ];
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="#inicio" class="header__logo">
+    <a href="/#inicio" class="header__logo">
       <Image src={logo} alt={clinic.legalName} width={180} loading="eager" />
     </a>
 

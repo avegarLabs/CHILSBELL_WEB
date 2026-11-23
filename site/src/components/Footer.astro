@@ -1,0 +1,19 @@
+---
+import { clinic } from '../data/clinic';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <svg class="footer__mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 8C38 0 12 0 6 18 0 36 8 55 16 70c6 12 8 30 17 30s9-22 17-22 8 22 17 22 11-18 17-30c8-15 16-34 10-52C88 0 62 0 50 8Z"/></svg>
+    <p>© {year} {clinic.legalName}</p>
+    <a href="/privacidad">Privacidad</a>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--marino); color: #d5e2ee; padding-block: 2.5rem; font-size: var(--step-small); }
+  .footer__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .footer__mark { width: 2rem; height: 2rem; color: var(--destello); }
+  .footer a { color: var(--blanco); }
+  .footer :focus-visible { outline-color: var(--destello); }
+</style>
