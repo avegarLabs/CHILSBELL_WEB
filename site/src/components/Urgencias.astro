@@ -1,0 +1,40 @@
+---
+import { clinic } from '../data/clinic';
+import { formatPhone, telHref } from '../lib/phone';
+const [main, alt] = clinic.phones;
+const steps = [
+  'Llámanos y cuéntanos qué te duele y desde cuándo.',
+  'Si hay hinchazón, aplica frío por fuera de la cara, 10 minutos cada vez.',
+  'No pongas aspirina sobre la encía ni calor en la zona.',
+];
+---
+<section id="urgencias" class="urgencias">
+  <div class="container urgencias__grid">
+    <div>
+      <h2>¿Tienes dolor ahora?</h2>
+      <p class="urgencias__lede">Dolor fuerte, un diente roto o la cara hinchada no deben esperar. Damos prioridad a estos casos.</p>
+      <div class="urgencias__actions">
+        <a class="btn btn--urgent" href={telHref(main)}>Llamar al {formatPhone(main)}</a>
+        <a class="urgencias__alt" href={telHref(alt)}>o al {formatPhone(alt)}</a>
+      </div>
+    </div>
+    <div>
+      <h3>Mientras llegas</h3>
+      <ol class="urgencias__steps">
+        {steps.map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .urgencias { background: var(--marino); color: var(--blanco); padding-block: var(--section-space); }
+  .urgencias__grid { display: grid; gap: 3rem; }
+  .urgencias__lede { margin-top: 1rem; color: #d5e2ee; }
+  .urgencias__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .urgencias__alt { color: var(--destello); font-weight: 700; }
+  .urgencias h3 { color: var(--destello); }
+  .urgencias__steps { margin: 1rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.75rem; }
+  .urgencias :focus-visible { outline-color: var(--destello); }
+  @media (min-width: 64rem) { .urgencias__grid { grid-template-columns: 1.2fr 1fr; } }
+</style>

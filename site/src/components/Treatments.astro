@@ -1,0 +1,65 @@
+---
+import { families } from '../data/treatments';
+import { clinic } from '../data/clinic';
+import { whatsappUrl, treatmentMessage } from '../lib/whatsapp';
+---
+<section id="tratamientos" class="section">
+  <div class="container">
+    <h2>Tratamientos</h2>
+    <p class="lede">Primero revisamos tu boca y te explicamos las opciones. Después decides tú.</p>
+
+    <div class="families">
+      {families.map((family) => (
+        <div class="family">
+          <div class="family__head">
+            <h3>{family.name}</h3>
+            <p>{family.intro}</p>
+          </div>
+          <ul class="family__list">
+            {family.treatments.map((t) => (
+              <li>
+                <details id={`t-${t.id}`}>
+                  <summary>
+                    <span class="t-name">{t.name}</span>
+                    <span class="t-summary">{t.summary}</span>
+                  </summary>
+                  <div class="t-body">
+                    <p>{t.detail}</p>
+                    <a class="btn btn--primary" href={whatsappUrl(clinic.whatsapp, treatmentMessage(t.name))}>
+                      Pedir cita por WhatsApp
+                    </a>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .families { display: grid; gap: 3rem; margin-top: 3rem; }
+  .family { display: grid; gap: 1.25rem; padding-top: 1.5rem; border-top: 2px solid var(--marino); }
+  .family__head p { color: var(--pizarra); margin-top: 0.5rem; font-size: var(--step-small); }
+  .family__list { list-style: none; margin: 0; padding: 0; }
+  details { border-bottom: 1px solid var(--linea); }
+  summary {
+    display: grid; gap: 0.25rem; padding: 1.125rem 2.5rem 1.125rem 0; cursor: pointer;
+    list-style: none; position: relative;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ''; position: absolute; right: 0.5rem; top: 1.5rem; width: 0.75rem; height: 0.75rem;
+    border-right: 2px solid var(--ceruleo); border-bottom: 2px solid var(--ceruleo);
+    rotate: 45deg; transition: rotate 200ms ease;
+  }
+  details[open] summary::after { rotate: 225deg; }
+  .t-name { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
+  .t-summary { color: var(--pizarra); font-size: var(--step-small); }
+  .t-body { display: grid; gap: 1.25rem; justify-items: start; padding-bottom: 1.5rem; }
+  @media (min-width: 64rem) {
+    .family { grid-template-columns: 18rem 1fr; gap: 3rem; }
+  }
+</style>

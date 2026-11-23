@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildBookingMessage, formatDateEs, whatsappUrl } from '../../src/lib/whatsapp';
+import { buildBookingMessage, formatDateEs, treatmentMessage, whatsappUrl } from '../../src/lib/whatsapp';
 
 describe('formatDateEs', () => {
   it('convierte ISO a fecha legible sin desfase de zona horaria', () => {
@@ -38,5 +38,11 @@ describe('whatsappUrl', () => {
   });
   it('omite text si no hay mensaje', () => {
     expect(whatsappUrl('5354668207')).toBe('https://wa.me/5354668207');
+  });
+});
+
+describe('treatmentMessage', () => {
+  it('redacta un mensaje anónimo para un tratamiento', () => {
+    expect(treatmentMessage('Ortodoncia')).toBe('Hola, quisiera pedir cita para: Ortodoncia.');
   });
 });

@@ -36,3 +36,21 @@ test('hero: un solo h1 y dos acciones directas', async ({ page }) => {
   await expect(hero.getByRole('link', { name: 'Pedir cita por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/5354668207/);
   await expect(hero.getByRole('link', { name: /Llamar al 5466 8207/ })).toHaveAttribute('href', 'tel:+5354668207');
 });
+
+test('tratamientos: 3 familias, 8 desplegables visibles sin animación', async ({ page }) => {
+  await page.goto('/#tratamientos');
+  const section = page.locator('#tratamientos');
+  await expect(section.locator('h3')).toHaveText(['Cuidado y prevención', 'Estética de la sonrisa', 'Tratamientos especializados']);
+  await expect(section.locator('details')).toHaveCount(8);
+  const first = section.locator('details').first();
+  await expect(first).toBeVisible();
+  await first.locator('summary').click();
+  await expect(first.getByRole('link', { name: 'Pedir cita por WhatsApp' })).toHaveAttribute('href', /Limpieza%20profunda/);
+});
+
+test('urgencias: botón de llamada en rojo de urgencia', async ({ page }) => {
+  await page.goto('/');
+  const btn = page.locator('#urgencias').getByRole('link', { name: /Llamar al 5466 8207/ });
+  await expect(btn).toHaveAttribute('href', 'tel:+5354668207');
+  await expect(btn).toHaveCSS('background-color', 'rgb(180, 35, 24)');
+});
