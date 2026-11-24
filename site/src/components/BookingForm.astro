@@ -41,6 +41,15 @@ const today = new Date().toISOString().slice(0, 10);
   import { buildBookingMessage, whatsappUrl } from '../lib/whatsapp';
 
   const form = document.getElementById('booking') as HTMLFormElement;
+  const dateInput = document.getElementById('f-date') as HTMLInputElement | null;
+  if (dateInput) {
+    const now = new Date();
+    const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60_000)
+      .toISOString()
+      .slice(0, 10);
+    dateInput.min = localToday;
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;

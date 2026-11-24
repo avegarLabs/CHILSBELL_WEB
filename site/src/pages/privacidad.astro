@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import UrgencyBar from '../components/UrgencyBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { clinic } from '../data/clinic';
 ---
 <Base title={`Privacidad · ${clinic.legalName}`} description="Qué datos usa esta web y para qué.">
+  <UrgencyBar />
   <Header />
   <main id="main" class="section">
     <div class="container" style="display:grid;gap:1.25rem">

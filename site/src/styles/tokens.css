@@ -25,6 +25,7 @@
   --section-space: clamp(4rem, 9vw, 7rem);
   --container: 72rem;
   --bar-height: 3.5rem;
+  --urgency-height: 2.75rem;
 }
 
 @media (min-width: 64rem) {

@@ -15,7 +15,10 @@ body {
   -webkit-font-smoothing: antialiased;
   padding-bottom: var(--bar-height);
 }
-@media (min-width: 64rem) { body { padding-bottom: 0; } }
+@media (min-width: 64rem) {
+  body { padding-bottom: 0; }
+  html { scroll-padding-top: 8rem; }
+}
 
 h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 h1 { font-size: var(--step-h1); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; font-stretch: 90%; }

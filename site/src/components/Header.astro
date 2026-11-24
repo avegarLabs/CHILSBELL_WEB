@@ -53,7 +53,7 @@ const links = [
 </script>
 
 <style>
-  .header { position: sticky; top: 0; z-index: 30; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+  .header { position: sticky; top: var(--urgency-height); z-index: 30; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
   .header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; gap: 2rem; }
   .header__logo img { height: 3.5rem; width: auto; }
   .header__toggle { display: inline-grid; place-items: center; width: 3rem; height: 3rem; background: none; border: 0; color: var(--marino); cursor: pointer; }
@@ -64,6 +64,7 @@ const links = [
   .header__nav ul a:hover { text-decoration: underline; }
 
   @media (max-width: 63.99rem) {
+    .header { top: 0; }
     .header__nav {
       position: absolute; inset: 100% 0 auto 0; background: var(--blanco);
       border-bottom: 1px solid var(--linea); padding: 1rem var(--gutter) 1.5rem;

@@ -17,8 +17,11 @@ const [main, alt] = clinic.phones;
 </aside>
 
 <style>
-  .urgency { background: var(--marino); color: var(--blanco); font-size: var(--step-small); }
-  .urgency__inner { display: flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; }
+  .urgency {
+    position: sticky; top: 0; z-index: 31; height: var(--urgency-height);
+    background: var(--marino); color: var(--blanco); font-size: var(--step-small);
+  }
+  .urgency__inner { display: flex; align-items: center; gap: 1.25rem; height: 100%; min-height: var(--urgency-height); }
   .urgency a { color: var(--blanco); font-weight: 700; }
   .urgency__call { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--destello) !important; }
   .urgency__call svg { width: 1rem; height: 1rem; }
