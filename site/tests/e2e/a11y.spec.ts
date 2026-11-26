@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { executableInlineJavaScriptBytes } from '../support/javascript-budget';
 
 for (const path of ['/', '/privacidad']) {
   test(`sin violaciones axe en ${path}`, async ({ page }) => {
@@ -19,11 +20,19 @@ test('sin scroll horizontal en 360px', async ({ page }) => {
 });
 
 test('JS total transferido ≤ 15 KB', async ({ page }) => {
-  let bytes = 0;
-  page.on('response', async (response) => {
-    if (response.request().resourceType() === 'script') bytes += (await response.body()).length;
+  const scriptBodies: Promise<number>[] = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() === 'script') {
+      scriptBodies.push(response.body().then((body) => body.length));
+    }
   });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  expect(bytes).toBeLessThanOrEqual(15 * 1024);
+
+  const externalBytes = (await Promise.all(scriptBodies)).reduce(
+    (total, bytes) => total + bytes,
+    0,
+  );
+  const inlineBytes = executableInlineJavaScriptBytes(await page.content());
+  expect(externalBytes + inlineBytes).toBeLessThanOrEqual(15 * 1024);
 });

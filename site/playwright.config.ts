@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const channel = process.env.PLAYWRIGHT_USE_SYSTEM_CHROME === '1' ? 'chrome' : undefined;
+const channel = 'chrome';
 
 export default defineConfig({
   testDir: 'tests/e2e',
