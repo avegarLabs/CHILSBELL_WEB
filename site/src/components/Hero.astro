@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../assets/hero-clinica.png';
+import photo from '../assets/hero-branding.webp';
 import Icon from './Icon.astro';
 import { clinic } from '../data/clinic';
 import { whatsappUrl } from '../lib/whatsapp';
@@ -15,8 +15,10 @@ const pillars = [
   <Image
     class="hero__photo"
     src={photo}
-    alt="Gabinete de Estética CHILSBEL con sillón dental y equipo"
-    widths={[360, 512]}
+    alt="Gabinete de Estética CHILSBEL con sillón dental y el logo de la clínica: «Tu mejor sonrisa comienza aquí»"
+    width={1600}
+    height={800}
+    widths={[640, 1024, 1600]}
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
@@ -53,7 +55,7 @@ const pillars = [
 
 <style>
   .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--linea); background: var(--blanco); }
-  .hero__photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 30% 50%; }
+  .hero__photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 100% 50%; }
   .hero__inner { position: relative; padding-block: 2.25rem 3rem; }
   .hero__copy { max-width: 40rem; }
 
@@ -91,13 +93,15 @@ const pillars = [
     .hero__pillars li { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
   }
 
-  /* Escritorio: la foto pasa a ser el fondo, con el velo blanco a la izquierda como en code.html */
-  @media (min-width: 64rem) {
-    .hero { min-height: 44rem; display: flex; align-items: center; }
-    .hero__photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 70% 50%; }
+  /* Escritorio ancho: la foto pasa a ser el fondo, con el velo blanco a la izquierda como en code.html.
+     Por debajo de 75rem el texto chocaría con el logo de la imagen, así que se mantiene apilado. */
+  @media (min-width: 75rem) {
+    /* Alto = proporción 2:1 de la imagen para no recortar el arco ni la ola; mínimo para el contenido */
+    .hero { min-height: max(44rem, 50vw); display: flex; align-items: center; }
+    .hero__photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 100% 50%; }
     .hero::before {
       content: ''; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgb(255 255 255 / 0.98) 0%, rgb(255 255 255 / 0.95) 45%, rgb(255 255 255 / 0.55) 60%, rgb(234 244 253 / 0.1) 75%, rgb(234 244 253 / 0) 100%);
+      background: linear-gradient(90deg, rgb(255 255 255 / 0.98) 0%, rgb(255 255 255 / 0.95) 42%, rgb(255 255 255 / 0.6) 52%, rgb(234 244 253 / 0) 63%);
     }
     .hero__inner { z-index: 2; width: min(100% - 2 * var(--gutter), var(--container)); padding-block: 4.5rem; }
   }

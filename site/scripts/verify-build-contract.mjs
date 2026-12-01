@@ -46,10 +46,10 @@ function assertOptimizedLocalAssets(tag, label, dist) {
 function assertHero(html, dist) {
   const hero = html.match(/<img[^>]+class="hero__photo"[^>]*>/)?.[0];
   assert.ok(hero, 'No se encontró la imagen responsiva del hero');
-  assert.match(hero, /width="512"/);
-  assert.match(hero, /height="288"/);
+  assert.match(hero, /width="1600"/);
+  assert.match(hero, /height="800"/);
   assert.match(hero, /fetchpriority="high"/);
-  assert.match(hero, /srcset="[^"]* 360w,[^"]* 512w"/);
+  assert.match(hero, /srcset="[^"]* 640w,[^"]* 1024w,[^"]* 1600w"/);
   assertOptimizedLocalAssets(hero, 'hero', dist);
 }
 

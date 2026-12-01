@@ -32,7 +32,7 @@ function createFixture() {
 <html>
   <head><style>body { color: #123456; }</style></head>
   <body>
-    <img src="/_astro/hero-512.webp" srcset="/_astro/hero-360.webp 360w, /_astro/hero-512.webp 512w" fetchpriority="high" width="512" height="288" class="hero__photo">
+    <img src="/_astro/hero-1600.webp" srcset="/_astro/hero-640.webp 640w, /_astro/hero-1024.webp 1024w, /_astro/hero-1600.webp 1600w" fetchpriority="high" width="1600" height="800" class="hero__photo">
     <p>¿Prefieres hablar? <a href="tel:+5354668207">5466 8207</a></p>
     <a href="tel:+5354668207">Llamar ahora<span class="urgency__num">: 5466 8207</span></a>
     <img src="/_astro/logo.webp" alt="CHILSBEL" width="180" height="74">
@@ -43,8 +43,9 @@ function createFixture() {
 
   writeFileSync(join(dist, 'index.html'), indexHtml);
   writeFileSync(join(dist, 'privacidad', 'index.html'), privacyHtml);
-  writeFileSync(join(assets, 'hero-360.webp'), 'hero-360');
-  writeFileSync(join(assets, 'hero-512.webp'), 'hero-512');
+  writeFileSync(join(assets, 'hero-640.webp'), 'hero-640');
+  writeFileSync(join(assets, 'hero-1024.webp'), 'hero-1024');
+  writeFileSync(join(assets, 'hero-1600.webp'), 'hero-1600');
   writeFileSync(join(assets, 'logo.webp'), 'logo');
   writeFileSync(join(assets, 'privacy-logo.webp'), 'privacy-logo');
   writeFileSync(
@@ -111,8 +112,8 @@ describe('contrato del build generado', () => {
     writeFileSync(
       join(root, 'dist', 'index.html'),
       indexHtml.replaceAll(
-        '/_astro/hero-360.webp',
-        'https://cdn.example/hero-360.webp',
+        '/_astro/hero-640.webp',
+        'https://cdn.example/hero-640.webp',
       ),
     );
 
