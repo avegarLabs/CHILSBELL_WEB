@@ -28,6 +28,13 @@ describe('dentistJsonLd', () => {
 
   it('lista los tratamientos como servicios', () => {
     const ld = dentistJsonLd(clinic) as { availableService: unknown[] };
-    expect(ld.availableService).toHaveLength(8);
+    expect(ld.availableService).toHaveLength(14);
+  });
+
+  it('publica los precios en CUP y omite la oferta cuando no hay precio', () => {
+    const services = (dentistJsonLd(clinic) as { availableService: Record<string, unknown>[] }).availableService;
+    const byName = Object.fromEntries(services.map((s) => [s.name, s]));
+    expect(byName['Consulta inicial y diagnóstico'].offers).toEqual({ '@type': 'Offer', price: 500, priceCurrency: 'CUP' });
+    expect(byName['Ortodoncia']).not.toHaveProperty('offers');
   });
 });

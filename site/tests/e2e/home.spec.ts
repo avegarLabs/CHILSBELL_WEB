@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('head tiene título, descripción, OG y JSON-LD Dentist', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Clínica estomatológica CHILSBEL · Odontología general y estética');
+  await expect(page).toHaveTitle('Estética CHILSBEL · Clínica dental: servicios y precios');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /WhatsApp/);
   await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
@@ -17,35 +17,44 @@ test('el enlace "Saltar al contenido" lleva a main', async ({ page }) => {
   await expect(skip).toHaveAttribute('href', '#main');
 });
 
-test('no carga Tailwind CDN ni imágenes de Stitch', async ({ page }) => {
+test('no carga Tailwind CDN, Google Fonts ni imágenes de Stitch', async ({ page }) => {
   const external: string[] = [];
   page.on('request', (r) => {
     const u = r.url();
-    if (u.includes('cdn.tailwindcss.com') || u.includes('googleusercontent.com')) external.push(u);
+    if (/cdn\.tailwindcss\.com|googleusercontent\.com|fonts\.googleapis\.com/.test(u)) external.push(u);
   });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   expect(external).toEqual([]);
 });
 
+test('sigue el orden de secciones de code.html', async ({ page }) => {
+  await page.goto('/');
+  const ids = await page.locator('main > section').evaluateAll((els) => els.map((e) => e.id));
+  expect(ids).toEqual(['inicio', 'servicios', 'urgencias', 'nosotros', 'cita']);
+  await expect(page.locator('footer#contacto')).toHaveCount(1);
+});
+
 test('hero: un solo h1 y dos acciones directas', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toHaveText('Clínica estomatológica CHILSBEL');
+  await expect(page.locator('h1')).toHaveText('Estética CHILSBEL');
   const hero = page.locator('#inicio');
   await expect(hero.getByRole('link', { name: 'Pedir cita por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/5354668207/);
-  await expect(hero.getByRole('link', { name: /Llamar al 5466 8207/ })).toHaveAttribute('href', 'tel:+5354668207');
+  await expect(hero.getByRole('link', { name: 'Ver servicios y precios' })).toHaveAttribute('href', '#servicios');
 });
 
-test('tratamientos: 3 familias, 8 desplegables visibles sin animación', async ({ page }) => {
-  await page.goto('/#tratamientos');
-  const section = page.locator('#tratamientos');
-  await expect(section.locator('h3')).toHaveText(['Cuidado y prevención', 'Estética de la sonrisa', 'Tratamientos especializados']);
-  await expect(section.locator('details')).toHaveCount(8);
-  const first = section.locator('details').first();
-  await expect(first).toBeVisible();
-  await first.locator('summary').click();
-  await expect(first.getByRole('link', { name: 'Pedir cita por WhatsApp' })).toHaveAttribute('href', /Limpieza%20profunda/);
+test('servicios: 14 tarjetas con precio y cita por WhatsApp', async ({ page }) => {
+  await page.goto('/#servicios');
+  const section = page.locator('#servicios');
+  await expect(section.locator('.service')).toHaveCount(14);
+  await expect(section.locator('#t-consulta .price')).toHaveText('Precio: $500 CUP');
+  await expect(section.locator('#t-blanqueamiento .price')).toHaveText('Precio: $15,000 CUP');
+  await expect(section.locator('#t-ortodoncia .price')).toHaveText('Precio en consulta');
+  await expect(section.getByRole('link', { name: 'Pedir cita para Limpieza profunda con pulido' }))
+    .toHaveAttribute('href', /Limpieza%20profunda/);
+  await expect(section.locator('#t-urgencias').getByRole('link', { name: /Llamar ahora/ }))
+    .toHaveAttribute('href', 'tel:+5354668207');
 });
 
 test('urgencias: botón de llamada en rojo de urgencia', async ({ page }) => {
@@ -55,20 +64,12 @@ test('urgencias: botón de llamada en rojo de urgencia', async ({ page }) => {
   await expect(btn).toHaveCSS('background-color', 'rgb(180, 35, 24)');
 });
 
-test('la clínica y preguntas frecuentes existen y el FAQ es desplegable', async ({ page }) => {
+test('nosotros y el footer de contacto', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#clinica h2')).toHaveText('Cómo trabajamos');
-  const faq = page.locator('#preguntas details');
-  expect(await faq.count()).toBeGreaterThanOrEqual(4);
-  await faq.first().locator('summary').click();
-  await expect(faq.first()).toHaveAttribute('open', '');
-});
-
-test('cómo llegar muestra alternativa si no hay dirección y el footer tiene año actual', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#llegar h2')).toHaveText('Cómo llegar');
-  await expect(page.locator('#llegar')).toContainText('Escríbenos y te indicamos cómo llegar');
-  await expect(page.locator('footer')).toContainText(String(new Date().getFullYear()));
+  await expect(page.locator('#nosotros h2')).toHaveText('Cuidado profesional para una sonrisa sana y bonita');
+  const footer = page.locator('footer');
+  await expect(footer).toContainText('Escríbenos y te indicamos cómo llegar');
+  await expect(footer).toContainText(String(new Date().getFullYear()));
   await page.getByRole('link', { name: 'Privacidad' }).click();
   await expect(page.locator('h1')).toHaveText('Privacidad');
 });

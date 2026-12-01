@@ -1,33 +1,72 @@
+/* Tipografías y colores tomados de los afiches de servicios y precios (desings/). */
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('/fonts/barlow-semi-condensed-600.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('/fonts/barlow-semi-condensed-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/barlow-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/barlow-600.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Kaushan Script';
+  src: url('/fonts/kaushan-script-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
 :root {
-  --marino: #0b2545;
-  --ceruleo: #0a6fa8;
-  --ceruleo-hover: #085a89;
-  --destello: #26c6da;
-  --esmalte: #f6fafb;
-  --pizarra: #4a5f73;
+  /* Marino del bloque del logo en los afiches */
+  --marino: #072a5e;
+  --marino-profundo: #041a3d;
+  /* Azul real de "nuestra PASIÓN" y de los textos destacados */
+  --azul: #0d4ea6;
+  /* Azul de las pastillas de precio y de los botones */
+  --brillo: #1570c8;
+  --brillo-hover: #0f5fae;
+  /* Celeste de anillos y destellos: solo decorativo, nunca texto sobre claro */
+  --celeste: #5fb4f0;
+  --hielo: #eaf4fd;
+  --hielo-borde: #d3e6f8;
+  --pizarra: #44597a;
   --urgencia: #b42318;
   --urgencia-hover: #921c13;
   --blanco: #ffffff;
-  --linea: #d7e3ea;
+  --linea: #d7e3ef;
 
-  --font-display: 'Bricolage Grotesque Variable', 'Trebuchet MS', sans-serif;
-  --font-text: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+  --grad-precio: linear-gradient(180deg, #1d82e0 0%, #0b4fa8 100%);
+  --grad-disco: radial-gradient(circle at 35% 28%, #1f6fc9 0%, #0a3a80 55%, #041a3d 100%);
 
-  --step-h1: clamp(2.5rem, 6vw, 4.25rem);
-  --step-h2: clamp(1.75rem, 3.5vw, 2.5rem);
+  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-text: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --font-script: 'Kaushan Script', 'Brush Script MT', cursive;
+
+  --step-h1: clamp(2.5rem, 6vw, 4rem);
+  --step-h2: clamp(1.875rem, 3.5vw, 2.5rem);
   --step-h3: 1.25rem;
-  --step-body: 1.125rem;
+  --step-body: 1.0625rem;
   --step-small: 0.9375rem;
 
-  --radius: 12px;
+  --radius: 14px;
+  --radius-card: 22px;
   --radius-pill: 999px;
   --gutter: 1.25rem;
-  --section-space: clamp(4rem, 9vw, 7rem);
-  --container: 72rem;
+  --section-space: clamp(4rem, 8vw, 6rem);
+  --container: 76rem;
+  --header-height: 5.5rem;
   --bar-height: 3.5rem;
-  --urgency-height: 2.75rem;
 }
 
 @media (min-width: 64rem) {
-  :root { --gutter: 3rem; }
+  :root { --gutter: 2.5rem; }
 }

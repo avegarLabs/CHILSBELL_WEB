@@ -1,7 +1,4 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource/atkinson-hyperlegible-next/400.css';
-import '@fontsource/atkinson-hyperlegible-next/700.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import { clinic } from '../data/clinic';
@@ -24,7 +21,9 @@ const ld = JSON.stringify(dentistJsonLd(clinic));
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0B2545" />
+    <meta name="theme-color" content="#072A5E" />
+    <link rel="preload" href="/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={title} />

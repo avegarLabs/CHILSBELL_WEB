@@ -1,95 +1,143 @@
+export type ServiceIcon =
+  | 'urgencia'
+  | 'consulta'
+  | 'resina'
+  | 'reconstruccion'
+  | 'limpieza'
+  | 'blanqueamiento'
+  | 'recromia'
+  | 'carilla'
+  | 'tpr'
+  | 'sellado'
+  | 'extraccion'
+  | 'profilaxis'
+  | 'ortodoncia'
+  | 'protesis';
+
 export interface Treatment {
   id: string;
   name: string;
+  /** Aclaración corta que acompaña al nombre, p. ej. "3 sesiones". */
+  note?: string;
   summary: string;
-  detail: string;
+  /** Precio por tratamiento tal como figura en la lista de la clínica; null = se indica tras la valoración. */
+  price: number | null;
+  icon: ServiceIcon;
+  urgent?: boolean;
 }
 
-export interface TreatmentFamily {
-  id: string;
-  name: string;
-  intro: string;
-  treatments: Treatment[];
-}
-
-export const families: TreatmentFamily[] = [
+// Servicios y precios de la lista oficial de la clínica (desings/Untitled1.jpg y
+// Untitled3.jpg). Ortodoncia y prótesis aparecen en el catálogo (Untitled.jpg)
+// pero no tienen precio publicado.
+export const treatments: Treatment[] = [
   {
-    id: 'prevencion',
-    name: 'Cuidado y prevención',
-    intro: 'Lo que mantiene sanos tus dientes y evita tratamientos mayores.',
-    treatments: [
-      {
-        id: 'limpieza',
-        name: 'Limpieza profunda con pulido',
-        summary: 'Quitamos sarro y placa con ultrasonido y pulimos la superficie.',
-        detail:
-          'Recomendada cada 6 meses. Elimina el sarro que el cepillo no alcanza, reduce el sangrado de encías y deja los dientes lisos, lo que retrasa que la placa vuelva a acumularse.',
-      },
-      {
-        id: 'resina',
-        name: 'Restauraciones con resina',
-        summary: 'Reparamos caries y fracturas con resina del color de tu diente.',
-        detail:
-          'Retiramos la parte dañada y reconstruimos el diente con resina compuesta. También sustituimos empastes oscuros antiguos por resina del tono natural.',
-      },
-    ],
+    id: 'urgencias',
+    name: 'Urgencias (dolor)',
+    summary: 'Atención inmediata para aliviar el dolor.',
+    price: 1500,
+    icon: 'urgencia',
+    urgent: true,
   },
   {
-    id: 'estetica',
-    name: 'Estética de la sonrisa',
-    intro: 'Color, forma y armonía, siempre después de comprobar que la boca está sana.',
-    treatments: [
-      {
-        id: 'blanqueamiento',
-        name: 'Blanqueamiento profesional',
-        summary: 'Aclaramos el tono de los dientes de forma controlada.',
-        detail:
-          'Antes de blanquear revisamos caries y encías. Usamos protección para las encías y ajustamos la concentración para reducir la sensibilidad.',
-      },
-      {
-        id: 'recromia',
-        name: 'Recromía',
-        summary: 'Corregimos manchas internas del esmalte que el blanqueamiento no quita.',
-        detail:
-          'Indicada para manchas por medicamentos, flúor en exceso o golpes. Valoramos el origen de la mancha para elegir la técnica adecuada.',
-      },
-      {
-        id: 'carillas',
-        name: 'Carillas estéticas',
-        summary: 'Láminas finas que corrigen forma, color y pequeñas separaciones.',
-        detail:
-          'Diseñamos contigo la forma de la sonrisa antes de empezar. Pueden ser de resina (una sesión) o de cerámica, según el caso.',
-      },
-    ],
+    id: 'consulta',
+    name: 'Consulta inicial y diagnóstico',
+    summary: 'Evaluación completa y diagnóstico preciso.',
+    price: 500,
+    icon: 'consulta',
   },
   {
-    id: 'especializados',
-    name: 'Tratamientos especializados',
-    intro: 'Para salvar dientes, alinearlos o retirarlos cuando no hay otra opción.',
-    treatments: [
-      {
-        id: 'endodoncia',
-        name: 'Endodoncia (TPR)',
-        summary: 'Tratamiento pulporradicular para conservar un diente infectado.',
-        detail:
-          'Limpiamos y sellamos los conductos del diente con instrumental rotatorio. Se hace con anestesia local y permite conservar la pieza natural.',
-      },
-      {
-        id: 'ortodoncia',
-        name: 'Ortodoncia',
-        summary: 'Alineamos dientes y corregimos la mordida.',
-        detail:
-          'Tras un estudio de la mordida te proponemos el tipo de aparato, la duración estimada y la frecuencia de las revisiones.',
-      },
-      {
-        id: 'extracciones',
-        name: 'Extracciones',
-        summary: 'Retiramos piezas que no se pueden conservar, incluidas muelas del juicio.',
-        detail:
-          'Con anestesia local y técnica cuidadosa. Te damos por escrito las indicaciones para las primeras 48 horas.',
-      },
-    ],
+    id: 'resina',
+    name: 'Restauración con resina',
+    summary: 'Recupera la forma y función de tus dientes.',
+    price: 5000,
+    icon: 'resina',
+  },
+  {
+    id: 'reconstruccion',
+    name: 'Reconstrucción',
+    summary: 'Restaura dientes dañados con mayor estructura.',
+    price: 8000,
+    icon: 'reconstruccion',
+  },
+  {
+    id: 'limpieza',
+    name: 'Limpieza profunda con pulido',
+    summary: 'Elimina sarro y manchas, deja tus dientes brillantes.',
+    price: 4000,
+    icon: 'limpieza',
+  },
+  {
+    id: 'profilaxis',
+    name: 'Profilaxis (limpieza dental)',
+    summary: 'Limpieza preventiva para una boca sana.',
+    price: 2000,
+    icon: 'profilaxis',
+  },
+  {
+    id: 'blanqueamiento',
+    name: 'Blanqueamiento',
+    note: '3 sesiones',
+    summary: 'Dientes más blancos y radiantes.',
+    price: 15000,
+    icon: 'blanqueamiento',
+  },
+  {
+    id: 'recromia',
+    name: 'Recromía',
+    note: 'blanqueamiento de diente oscuro, 3 sesiones',
+    summary: 'Aclara dientes oscuros y devuelve su color natural.',
+    price: 15000,
+    icon: 'recromia',
+  },
+  {
+    id: 'carilla',
+    name: 'Carilla estética',
+    summary: 'Mejora la forma, color y alineación de tu sonrisa.',
+    price: 5000,
+    icon: 'carilla',
+  },
+  {
+    id: 'tpr',
+    name: 'TPR',
+    note: 'tallado, pulido y remodelación',
+    summary: 'Mejora la estética y función de tus dientes.',
+    price: 10000,
+    icon: 'tpr',
+  },
+  {
+    id: 'sellados',
+    name: 'Sellados con ionómero de vidrio',
+    note: 'niños',
+    summary: 'Protección efectiva contra caries en dientes infantiles.',
+    price: 1000,
+    icon: 'sellado',
+  },
+  {
+    id: 'extraccion',
+    name: 'Extracción simple',
+    summary: 'Extracción segura y con mínimo dolor.',
+    price: 5000,
+    icon: 'extraccion',
+  },
+  {
+    id: 'ortodoncia',
+    name: 'Ortodoncia',
+    summary: 'Alinea los dientes y corrige la mordida.',
+    price: null,
+    icon: 'ortodoncia',
+  },
+  {
+    id: 'protesis',
+    name: 'Prótesis',
+    summary: 'Reponemos las piezas perdidas para volver a masticar y sonreír.',
+    price: null,
+    icon: 'protesis',
   },
 ];
 
-export const allTreatments = (): Treatment[] => families.flatMap((f) => f.treatments);
+export const allTreatments = (): Treatment[] => treatments;
+
+/** Moneda de todos los precios publicados (ISO 4217). */
+export const currency = 'CUP';
+
+export const formatPrice = (price: number): string => `$${price.toLocaleString('en-US')}`;

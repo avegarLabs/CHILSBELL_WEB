@@ -1,0 +1,79 @@
+---
+// Iconos de línea dibujados a partir de los iconos de los afiches de la clínica.
+// Todos comparten la silueta del diente para que la familia se lea como una sola.
+import type { ServiceIcon } from '../data/treatments';
+
+type Extra = 'salud' | 'belleza' | 'confianza' | 'phone' | 'whatsapp' | 'check' | 'up' | 'pin' | 'clock';
+interface Props {
+  name: ServiceIcon | Extra;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+
+const tooth =
+  'M16 7.2c-2.2-1.6-6-2-7.9.3-2 2.4-1 6.4.4 9.4.9 2 1.2 4.7 1.7 6.9.4 1.7 1 2.9 2.1 2.9 1.7 0 1.6-4.3 2.1-6.2.3-.9.8-1.3 1.6-1.3s1.3.4 1.6 1.3c.5 1.9.4 6.2 2.1 6.2 1.1 0 1.7-1.2 2.1-2.9.5-2.2.8-4.9 1.7-6.9 1.4-3 2.4-7 .4-9.4-1.9-2.3-5.7-1.9-7.9-.3z';
+const star = (x: number, y: number, r: number) =>
+  `M${x} ${y - r}l${r * 0.3} ${r * 0.7} ${r * 0.7} ${r * 0.3}-${r * 0.7} ${r * 0.3}-${r * 0.3} ${r * 0.7}-${r * 0.3}-${r * 0.7}-${r * 0.7}-${r * 0.3} ${r * 0.7}-${r * 0.3}z`;
+
+// [trazos, rellenos]
+const shapes: Record<Props['name'], [string[], string[]]> = {
+  urgencia: [[tooth, 'M17.2 10.5l-2.8 4.6h3.4l-2.6 4.6'], []],
+  consulta: [
+    ['M8 6.5h12v20H8z', 'M11.5 5h5v3h-5z', 'M11 12h6M11 15.5h4', 'M21 16.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z', 'M25.5 24.5l3 3'],
+    [],
+  ],
+  resina: [[tooth, 'M20 19.5l6.5-6.5', 'M26.5 13l1.6-1.6'], []],
+  reconstruccion: [[tooth, 'M10.5 11c1.8-1.2 3.8-1.2 5.5 0 1.7-1.2 3.7-1.2 5.5 0'], []],
+  limpieza: [[tooth], [star(26.5, 6, 3), star(5.5, 10, 2)]],
+  profilaxis: [[tooth, 'M22.5 4.5l5 5'], [star(6, 6, 2)]],
+  blanqueamiento: [[tooth, 'M3.5 14.5c4-6 21-6 25 0'], [star(26.5, 6, 3)]],
+  recromia: [[tooth], [star(26.5, 6, 3), 'M16 7.2c-2.2-1.6-6-2-7.9.3-2 2.4-1 6.4.4 9.4.9 2 1.2 4.7 1.7 6.9.4 1.7 1 2.9 2.1 2.9 1.7 0 1.6-4.3 2.1-6.2.3-.9.8-1.3 1.6-1.3z']],
+  carilla: [
+    [
+      'M4 14c3.6-2.6 7.8-3 12-1.2 4.2-1.8 8.4-1.4 12 1.2-3 5.5-7.4 8.2-12 8.2S7 19.5 4 14z',
+      'M7 15.3c5.8 1.9 12.2 1.9 18 0',
+    ],
+    [],
+  ],
+  tpr: [[tooth, 'M9.5 12.5h13', 'M12 12.5v-1.5M16 12.5v-1.5M20 12.5v-1.5'], []],
+  sellado: [[tooth, 'M22 18.5l3-1.2 3 1.2v2.6c0 1.9-1.3 3.4-3 4-1.7-.6-3-2.1-3-4z'], [star(6, 6, 2)]],
+  extraccion: [
+    ['M11 3.5l3.5 12M21 3.5l-3.5 12', 'M14.5 15.5l-2.5 13M17.5 15.5l2.5 13'],
+    ['M16 13.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z'],
+  ],
+  ortodoncia: [[tooth, 'M5.5 14.5h21', 'M13.5 12.5h5v4h-5z'], []],
+  protesis: [
+    [
+      'M16 6.2c-1.8-1.3-4.9-1.6-6.4.3-1.6 2-.8 5.2.3 7.6l.6 1.9h11l.6-1.9c1.1-2.4 1.9-5.6.3-7.6-1.5-1.9-4.6-1.6-6.4-.3z',
+      'M5.5 20h21v5.5h-21z',
+      'M10.5 16v4M21.5 16v4',
+    ],
+    [],
+  ],
+  salud: [['M12.5 5h7v7.5H27v7h-7.5V27h-7v-7.5H5v-7h7.5z'], []],
+  belleza: [['M26 6C14 6 7 12 7 21c0 2 .4 3.6 1 5 9 0 17-5 18-20z', 'M7 26c4-6 9-10 14-13'], []],
+  confianza: [['M16 4l10 4v7c0 6.3-4.2 11.3-10 13-5.8-1.7-10-6.7-10-13V8z', 'M11.5 16l3.2 3.2 6-6.4'], []],
+  phone: [
+    ['M8.6 4.5h3.5l2 5.2-2.6 1.6a12.3 12.3 0 0 0 7.2 7.2l1.6-2.6 5.2 2v3.5a2.6 2.6 0 0 1-2.8 2.6A20 20 0 0 1 6 7.3a2.6 2.6 0 0 1 2.6-2.8z'],
+    [],
+  ],
+  whatsapp: [
+    ['M16 4.5a11.5 11.5 0 0 0-9.9 17.3L4.5 27.5l5.8-1.5A11.5 11.5 0 1 0 16 4.5z', 'M11.8 10.6c.3-.6.8-.6 1.2-.6l1.4 3-1.1 1.4a8 8 0 0 0 4.3 4.3l1.4-1.1 3 1.4c0 .4 0 .9-.6 1.2-.9.6-2 .8-3.1.4a12 12 0 0 1-6.8-6.8c-.4-1.1-.2-2.2.3-3.2z'],
+    [],
+  ],
+  check: [['M6 16.5l6.2 6.2L26 9'], []],
+  up: [['M16 26V6M8 14l8-8 8 8'], []],
+  pin: [['M16 28s-9-8.2-9-15a9 9 0 0 1 18 0c0 6.8-9 15-9 15z', 'M16 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z'], []],
+  clock: [['M16 4.5a11.5 11.5 0 1 1 0 23 11.5 11.5 0 0 1 0-23z', 'M16 9.5V16l4.5 3'], []],
+};
+
+const [strokes, fills] = shapes[name];
+// En recromía la mitad del diente va rellena a media opacidad: el diente oscuro que se aclara.
+const fillOpacity = (i: number) => (name === 'recromia' && i === 1 ? 0.45 : undefined);
+---
+<svg class={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    {strokes.map((d) => <path d={d} />)}
+  </g>
+  {fills.length > 0 && <g fill="currentColor">{fills.map((d, i) => <path d={d} opacity={fillOpacity(i)} />)}</g>}
+</svg>

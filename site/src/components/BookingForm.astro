@@ -3,37 +3,45 @@ import { allTreatments } from '../data/treatments';
 import { clinic } from '../data/clinic';
 import { formatPhone, telHref } from '../lib/phone';
 const today = new Date().toISOString().slice(0, 10);
+const [main, alt] = clinic.phones;
 ---
 <section id="cita" class="section">
-  <div class="container booking">
-    <div>
-      <h2>Pedir cita</h2>
-      <p class="lede">Rellena esto y se abrirá WhatsApp con el mensaje listo para enviar. Confirmamos el horario por ahí. No guardamos tus datos en esta web.</p>
-      <p class="lede">¿Prefieres hablar? <a href={telHref(clinic.phones[0])}>{formatPhone(clinic.phones[0])}</a></p>
-    </div>
+  <div class="container">
+    <div class="booking">
+      <div class="booking__head">
+        <h2 class="pill-title">Agenda tu cita</h2>
+        <p class="lede">
+          Rellena esto y se abrirá WhatsApp con el mensaje listo para enviar. Confirmamos el horario por ahí.
+          No guardamos tus datos en esta web.
+        </p>
+      </div>
 
-    <form id="booking" class="booking__form" data-whatsapp={clinic.whatsapp}>
-      <div class="field">
-        <label for="f-name">Tu nombre</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required />
-      </div>
-      <div class="field">
-        <label for="f-treatment">Tratamiento</label>
-        <select id="f-treatment" name="treatment">
-          <option value="Revisión general">Revisión general / no lo sé</option>
-          {allTreatments().map((t) => <option value={t.name}>{t.name}</option>)}
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-date">Día que prefieres (opcional)</label>
-        <input id="f-date" name="date" type="date" min={today} />
-      </div>
-      <div class="field field--wide">
-        <label for="f-note">Algo que debamos saber (opcional)</label>
-        <textarea id="f-note" name="note" rows="3" maxlength="300"></textarea>
-      </div>
-      <button class="btn btn--primary field--wide" type="submit">Pedir cita por WhatsApp</button>
-    </form>
+      <form id="booking" class="booking__form" data-whatsapp={clinic.whatsapp}>
+        <div class="field">
+          <label for="f-name">Tu nombre</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-treatment">Tratamiento</label>
+          <select id="f-treatment" name="treatment">
+            <option value="Revisión general">Revisión general / no lo sé</option>
+            {allTreatments().map((t) => <option value={t.name}>{t.name}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-date">Día que prefieres (opcional)</label>
+          <input id="f-date" name="date" type="date" min={today} />
+        </div>
+        <div class="field field--wide">
+          <label for="f-note">Algo que debamos saber (opcional)</label>
+          <textarea id="f-note" name="note" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="field--wide booking__submit">
+          <button class="btn btn--primary" type="submit">Pedir cita por WhatsApp</button>
+          <p>¿Prefieres hablar? <a href={telHref(main)}>{formatPhone(main)}</a> o <a href={telHref(alt)}>{formatPhone(alt)}</a></p>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -65,21 +73,31 @@ const today = new Date().toISOString().slice(0, 10);
 </script>
 
 <style>
-  .booking { display: grid; gap: 2.5rem; }
-  .booking__form { display: grid; gap: 1.25rem; background: var(--blanco); padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: var(--radius); border: 1px solid var(--linea); }
-  .field { display: grid; gap: 0.5rem; }
-  .field label { font-weight: 700; }
+  .booking {
+    max-width: 56rem; margin-inline: auto; padding: clamp(1.5rem, 5vw, 3.25rem);
+    background: var(--blanco); border-radius: 28px;
+    box-shadow: inset 0 0 0 1.5px var(--hielo-borde), 0 28px 60px -40px rgb(4 26 61 / 0.6);
+  }
+  .booking__head { display: grid; justify-items: center;  gap: 1.25rem; text-align: center; margin-bottom: 2.25rem; }
+  .booking__head .pill-title { justify-self: center; }
+  .booking__head .lede { max-width: 34rem; }
+  .booking__form { display: grid; gap: 1.25rem; }
+  .field { display: grid; gap: 0.45rem; }
+  .field label { font: 600 1.0625rem/1.3 var(--font-display); letter-spacing: 0.01em; }
   .field input, .field select, .field textarea {
     font: inherit; color: var(--marino); background: var(--blanco);
-    min-height: 3rem; padding: 0.625rem 0.875rem; border: 1.5px solid #9fb6c6; border-radius: 10px;
+    min-height: 3rem; padding: 0.625rem 0.875rem; border: 1.5px solid #9fb9d3; border-radius: 12px;
   }
   .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
-    outline: 3px solid rgb(10 111 168 / 0.35); outline-offset: 0; border-color: var(--ceruleo);
+    outline: 3px solid rgb(21 112 200 / 0.3); outline-offset: 0; border-color: var(--brillo);
   }
   .field input:user-invalid { border-color: var(--urgencia); }
+  .booking__submit { display: grid; gap: 0.75rem; justify-items: center; text-align: center; margin-top: 0.5rem; }
+  .booking__submit .btn { width: 100%; min-height: 3.25rem; font-size: 1.1875rem; }
+  .booking__submit p { font-size: var(--step-small); color: var(--pizarra); }
+  .booking__submit a { font-weight: 600; }
   @media (min-width: 48rem) {
     .booking__form { grid-template-columns: 1fr 1fr; }
     .field--wide { grid-column: 1 / -1; }
   }
-  @media (min-width: 64rem) { .booking { grid-template-columns: 1fr 1.4fr; align-items: start; } }
 </style>

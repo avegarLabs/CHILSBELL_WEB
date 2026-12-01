@@ -1,42 +1,82 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/clinica-instrumental.jpg';
+import Icon from './Icon.astro';
 import { clinic } from '../data/clinic';
+
 const principles = [
-  { title: 'Te explicamos antes de empezar', text: 'Sabrás qué vamos a hacer, cuántas sesiones necesitas y qué alternativas tienes.' },
-  { title: 'Instrumental esterilizado en cada paciente', text: 'Autoclave, material desechable y protocolos de bioseguridad en cada consulta.' },
-  { title: 'Anestesia local y técnica cuidadosa', text: 'Trabajamos despacio y paramos cuando lo necesites.' },
+  'Te explicamos el tratamiento, las sesiones y el precio antes de empezar.',
+  'Instrumental esterilizado y material desechable en cada paciente.',
+  'Anestesia local y técnica cuidadosa; paramos cuando lo necesites.',
 ];
 ---
-<section id="clinica" class="section clinica">
+<section id="nosotros" class="section">
   <div class="container">
-    <h2>Cómo trabajamos</h2>
-    <ul class="clinica__principles">
-      {principles.map((p) => (
-        <li><h3>{p.title}</h3><p>{p.text}</p></li>
-      ))}
-    </ul>
+    <div class="about">
+      <figure class="about__figure">
+        <Image
+          src={photo}
+          alt="Instrumental esterilizado sobre la bandeja de la clínica"
+          widths={[360, 560]}
+          sizes="(min-width: 64rem) 34rem, 90vw"
+          loading="lazy"
+        />
+        <figcaption>
+          Tecnología, experiencia y trato humano
+          <span class="script">para ti y tu familia</span>
+        </figcaption>
+      </figure>
+
+      <div class="about__copy">
+        <h2>Cuidado profesional para una sonrisa sana y bonita</h2>
+        <p class="lede">
+          En Estética CHILSBEL unimos odontología general y estética. Primero cuidamos la salud de tu boca;
+          después, su belleza.
+        </p>
+        <ul class="about__list">
+          {principles.map((p) => <li><Icon name="check" />{p}</li>)}
+        </ul>
+        <a class="btn btn--navy" href="#cita">Agendar una consulta</a>
+      </div>
+    </div>
 
     {clinic.team.length > 0 && (
-      <>
-        <h3 class="clinica__team-title">Quién te atiende</h3>
-        <ul class="clinica__team">
-          {clinic.team.map((m) => <li><strong>{m.name}</strong><span>{m.role}</span></li>)}
-        </ul>
-      </>
+      <ul class="about__team">
+        {clinic.team.map((m) => <li><strong>{m.name}</strong><span>{m.role}</span></li>)}
+      </ul>
     )}
   </div>
 </section>
 
 <style>
-  .clinica { background: var(--blanco); }
-  .clinica__principles { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
-  .clinica__principles li { padding-left: 1.25rem; border-left: 3px solid var(--destello); }
-  .clinica__principles p { color: var(--pizarra); margin-top: 0.5rem; }
-  .clinica__team-title { margin-top: 3.5rem; }
-  .clinica__team { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; }
-  .clinica__team li { display: grid; }
-  .clinica__team span { color: var(--pizarra); font-size: var(--step-small); }
+  .about {
+    display: grid; gap: 2.5rem; align-items: center; padding: clamp(1.25rem, 4vw, 3rem);
+    background: var(--blanco); border-radius: 28px;
+    box-shadow: inset 0 0 0 1.5px var(--hielo-borde), 0 24px 50px -36px rgb(4 26 61 / 0.55);
+  }
+  .about__figure { position: relative; margin: 0; border-radius: var(--radius-card); overflow: hidden; }
+  .about__figure img { width: 100%; height: clamp(16rem, 40vw, 25rem); object-fit: cover; }
+  .about__figure figcaption {
+    position: absolute; inset: auto 0 0 0; padding: 3rem 1.5rem 1.25rem; color: var(--blanco);
+    background: linear-gradient(0deg, rgb(4 26 61 / 0.92) 0%, rgb(4 26 61 / 0.55) 60%, transparent 100%);
+    font: 700 1.25rem/1.2 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase;
+  }
+  .about__figure .script { display: block; margin-top: 0.3rem; text-transform: none; letter-spacing: 0; color: #a9d6fb; font-size: 1.4rem; }
+
+  .about__copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .about__list { list-style: none; margin: 0.25rem 0 0.5rem; padding: 0; display: grid; gap: 0.85rem; }
+  .about__list li { display: flex; gap: 0.75rem; align-items: flex-start; font-weight: 600; }
+  .about__list :global(svg) {
+    flex: none; width: 1.6rem; height: 1.6rem; padding: 0.3rem; margin-top: 0.05rem;
+    border-radius: 50%; background: var(--brillo); color: var(--blanco);
+  }
+
+  .about__team { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  .about__team li { display: grid; }
+  .about__team span { color: var(--pizarra); font-size: var(--step-small); }
+
   @media (min-width: 64rem) {
-    .clinica__principles { grid-template-columns: repeat(3, 1fr); }
-    .clinica__team { grid-template-columns: repeat(3, 1fr); }
+    .about { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+    .about__team { grid-template-columns: repeat(3, 1fr); }
   }
 </style>

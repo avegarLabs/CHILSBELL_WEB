@@ -1,5 +1,5 @@
 import type { Clinic } from '../data/clinic';
-import { allTreatments } from '../data/treatments';
+import { allTreatments, currency } from '../data/treatments';
 
 export function dentistJsonLd(clinic: Clinic): Record<string, unknown> {
   const ld: Record<string, unknown> = {
@@ -12,6 +12,9 @@ export function dentistJsonLd(clinic: Clinic): Record<string, unknown> {
       '@type': 'MedicalProcedure',
       name: t.name,
       description: t.summary,
+      ...(t.price !== null && {
+        offers: { '@type': 'Offer', price: t.price, priceCurrency: currency },
+      }),
     })),
   };
 

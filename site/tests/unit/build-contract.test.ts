@@ -32,14 +32,14 @@ function createFixture() {
 <html>
   <head><style>body { color: #123456; }</style></head>
   <body>
-    <img class="tooth-clip" src="/_astro/hero-360.webp" srcset="/_astro/hero-360.webp 360w, /_astro/hero-512.webp 512w" width="512" height="279">
+    <img src="/_astro/hero-512.webp" srcset="/_astro/hero-360.webp 360w, /_astro/hero-512.webp 512w" fetchpriority="high" width="512" height="288" class="hero__photo">
     <p>¿Prefieres hablar? <a href="tel:+5354668207">5466 8207</a></p>
     <a href="tel:+5354668207">Llamar ahora<span class="urgency__num">: 5466 8207</span></a>
-    <img src="/_astro/logo.webp" alt="CHILSBEL" width="180" height="118">
+    <img src="/_astro/logo.webp" alt="CHILSBEL" width="180" height="74">
   </body>
 </html>`;
 
-  const privacyHtml = '<!doctype html><html><head><style>body { color: #123456; }</style></head><body><img src="/_astro/privacy-logo.webp" alt="CHILSBEL" width="180" height="118">Privacidad</body></html>';
+  const privacyHtml = '<!doctype html><html><head><style>body { color: #123456; }</style></head><body><img src="/_astro/privacy-logo.webp" alt="CHILSBEL" width="180" height="74">Privacidad</body></html>';
 
   writeFileSync(join(dist, 'index.html'), indexHtml);
   writeFileSync(join(dist, 'privacidad', 'index.html'), privacyHtml);

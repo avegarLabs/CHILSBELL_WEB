@@ -44,10 +44,11 @@ function assertOptimizedLocalAssets(tag, label, dist) {
 }
 
 function assertHero(html, dist) {
-  const hero = html.match(/<img[^>]+class="tooth-clip"[^>]*>/)?.[0];
+  const hero = html.match(/<img[^>]+class="hero__photo"[^>]*>/)?.[0];
   assert.ok(hero, 'No se encontró la imagen responsiva del hero');
   assert.match(hero, /width="512"/);
-  assert.match(hero, /height="279"/);
+  assert.match(hero, /height="288"/);
+  assert.match(hero, /fetchpriority="high"/);
   assert.match(hero, /srcset="[^"]* 360w,[^"]* 512w"/);
   assertOptimizedLocalAssets(hero, 'hero', dist);
 }
@@ -56,7 +57,7 @@ function assertLogo(html, pageLabel, dist) {
   const logo = html.match(/<img[^>]+src="[^"]*logo[^"]+"[^>]*>/)?.[0];
   assert.ok(logo, `No se encontró el logo optimizado en ${pageLabel}`);
   assert.match(logo, /width="180"/);
-  assert.match(logo, /height="118"/);
+  assert.match(logo, /height="74"/);
   assertOptimizedLocalAssets(logo, `logo de ${pageLabel}`, dist);
 }
 

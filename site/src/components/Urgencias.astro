@@ -1,40 +1,45 @@
 ---
+import Icon from './Icon.astro';
 import { clinic } from '../data/clinic';
 import { formatPhone, telHref } from '../lib/phone';
 const [main, alt] = clinic.phones;
-const steps = [
-  'Llámanos y cuéntanos qué te duele y desde cuándo.',
-  'Si hay hinchazón, aplica frío por fuera de la cara, 10 minutos cada vez.',
-  'No pongas aspirina sobre la encía ni calor en la zona.',
-];
 ---
 <section id="urgencias" class="urgencias">
-  <div class="container urgencias__grid">
-    <div>
-      <h2>¿Tienes dolor ahora?</h2>
-      <p class="urgencias__lede">Dolor fuerte, un diente roto o la cara hinchada no deben esperar. Damos prioridad a estos casos.</p>
-      <div class="urgencias__actions">
-        <a class="btn btn--urgent" href={telHref(main)}>Llamar al {formatPhone(main)}</a>
-        <a class="urgencias__alt" href={telHref(alt)}>o al {formatPhone(alt)}</a>
+  <div class="container">
+    <div class="urgencias__panel">
+      <span class="disc urgencias__disc"><Icon name="urgencia" /></span>
+      <div class="urgencias__copy">
+        <h2>¿Tienes dolor fuerte o una urgencia dental?</h2>
+        <p>Dolor intenso, un diente roto o la cara hinchada no deben esperar. Llámanos y te damos prioridad.</p>
       </div>
-    </div>
-    <div>
-      <h3>Mientras llegas</h3>
-      <ol class="urgencias__steps">
-        {steps.map((s) => <li>{s}</li>)}
-      </ol>
+      <div class="urgencias__actions">
+        <a class="btn btn--urgent" href={telHref(main)}><Icon name="phone" />Llamar al {formatPhone(main)}</a>
+        <a class="btn urgencias__alt" href={telHref(alt)}><Icon name="phone" />{formatPhone(alt)}</a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .urgencias { background: var(--marino); color: var(--blanco); padding-block: var(--section-space); }
-  .urgencias__grid { display: grid; gap: 3rem; }
-  .urgencias__lede { margin-top: 1rem; color: #d5e2ee; }
-  .urgencias__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
-  .urgencias__alt { color: var(--destello); font-weight: 700; }
-  .urgencias h3 { color: var(--destello); }
-  .urgencias__steps { margin: 1rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.75rem; }
-  .urgencias :focus-visible { outline-color: var(--destello); }
-  @media (min-width: 64rem) { .urgencias__grid { grid-template-columns: 1.2fr 1fr; } }
+  .urgencias {
+    padding-block: clamp(3rem, 6vw, 4.5rem); color: var(--blanco);
+    background:
+      radial-gradient(60rem 30rem at 100% 0%, rgb(95 180 240 / 0.22), transparent 60%),
+      linear-gradient(160deg, #0b3a80 0%, var(--marino) 45%, var(--marino-profundo) 100%);
+  }
+  .urgencias__panel {
+    display: grid; gap: 1.75rem; align-items: center; padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-radius: var(--radius-card); background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  .urgencias__disc { width: 4rem; height: 4rem; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.85), 0 0 0 6px rgb(95 180 240 / 0.45); }
+  .urgencias h2 { color: var(--blanco); font-size: clamp(1.625rem, 3vw, 2.125rem); }
+  .urgencias p { margin-top: 0.6rem; color: #d3e3f5; }
+  .urgencias__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .urgencias__alt { background: rgb(255 255 255 / 0.1); color: var(--blanco); border-color: rgb(255 255 255 / 0.3); }
+  .urgencias__alt:hover { background: rgb(255 255 255 / 0.18); }
+  .urgencias :focus-visible { outline-color: var(--celeste); }
+  @media (min-width: 64rem) {
+    .urgencias__panel { grid-template-columns: auto 1fr auto; gap: 2rem; }
+  }
 </style>

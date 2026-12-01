@@ -1,65 +1,99 @@
 ---
-import { families } from '../data/treatments';
+import Icon from './Icon.astro';
+import { treatments, formatPrice, currency } from '../data/treatments';
 import { clinic } from '../data/clinic';
+import { formatPhone, telHref } from '../lib/phone';
 import { whatsappUrl, treatmentMessage } from '../lib/whatsapp';
 ---
-<section id="tratamientos" class="section">
+<section id="servicios" class="section services">
   <div class="container">
-    <h2>Tratamientos</h2>
-    <p class="lede">Primero revisamos tu boca y te explicamos las opciones. Después decides tú.</p>
-
-    <div class="families">
-      {families.map((family) => (
-        <div class="family">
-          <div class="family__head">
-            <h3>{family.name}</h3>
-            <p>{family.intro}</p>
-          </div>
-          <ul class="family__list">
-            {family.treatments.map((t) => (
-              <li>
-                <details id={`t-${t.id}`}>
-                  <summary>
-                    <span class="t-name">{t.name}</span>
-                    <span class="t-summary">{t.summary}</span>
-                  </summary>
-                  <div class="t-body">
-                    <p>{t.detail}</p>
-                    <a class="btn btn--primary" href={whatsappUrl(clinic.whatsapp, treatmentMessage(t.name))}>
-                      Pedir cita por WhatsApp
-                    </a>
-                  </div>
-                </details>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <div class="services__head">
+      <h2 class="pill-title">Nuestros servicios y precios</h2>
+      <p class="lede">
+        Precio por tratamiento, en pesos cubanos (CUP). En la consulta inicial revisamos tu boca y te confirmamos qué necesitas antes de empezar.
+      </p>
     </div>
+
+    <ul class="services__grid">
+      {treatments.map((t) => (
+        <li class:list={['service', { 'service--urgent': t.urgent }]} id={`t-${t.id}`}>
+          <span class="disc"><Icon name={t.icon} /></span>
+          <div class="service__body">
+            <h3>
+              {t.name}
+              {t.note && <span class="service__note"> ({t.note})</span>}
+            </h3>
+            <p>{t.summary}</p>
+            {t.urgent ? (
+              <a class="service__link service__link--urgent" href={telHref(clinic.phones[0])}>
+                Llamar ahora<span class="visually-hidden"> al {formatPhone(clinic.phones[0])}</span>
+              </a>
+            ) : (
+              <a class="service__link" href={whatsappUrl(clinic.whatsapp, treatmentMessage(t.name))}>
+                Pedir cita<span class="visually-hidden"> para {t.name}</span>
+              </a>
+            )}
+          </div>
+          {t.price === null ? (
+            <p class="price price--ask">Precio en consulta</p>
+          ) : (
+            <p class="price"><span class="visually-hidden">Precio: </span>{formatPrice(t.price)} <span class="price__cur">{currency}</span></p>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <p class="services__motto">
+      <span class="script">Profesionalismo</span> que se siente, <span class="script">resultados</span> que se ven.
+    </p>
   </div>
 </section>
 
 <style>
-  .families { display: grid; gap: 3rem; margin-top: 3rem; }
-  .family { display: grid; gap: 1.25rem; padding-top: 1.5rem; border-top: 2px solid var(--marino); }
-  .family__head p { color: var(--pizarra); margin-top: 0.5rem; font-size: var(--step-small); }
-  .family__list { list-style: none; margin: 0; padding: 0; }
-  details { border-bottom: 1px solid var(--linea); }
-  summary {
-    display: grid; gap: 0.25rem; padding: 1.125rem 2.5rem 1.125rem 0; cursor: pointer;
-    list-style: none; position: relative;
+  .services__head { display: grid; gap: 1.25rem; margin-bottom: 2.75rem; }
+  .services__head .lede { max-width: 30rem; }
+
+  .services__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+
+  .service {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+    padding: 1rem 1.1rem 1rem 1rem; background: var(--blanco); border-radius: var(--radius-card);
+    box-shadow: inset 0 0 0 1.5px var(--hielo-borde), 0 14px 30px -22px rgb(4 26 61 / 0.45);
+    transition: box-shadow 160ms ease;
   }
-  summary::-webkit-details-marker { display: none; }
-  summary::after {
-    content: ''; position: absolute; right: 0.5rem; top: 1.5rem; width: 0.75rem; height: 0.75rem;
-    border-right: 2px solid var(--ceruleo); border-bottom: 2px solid var(--ceruleo);
-    rotate: 45deg; transition: rotate 200ms ease;
+  .service:hover { box-shadow: inset 0 0 0 1.5px #9ccaf1, 0 18px 34px -20px rgb(21 112 200 / 0.45); }
+  .service--urgent { box-shadow: inset 0 0 0 2px #f1b8b2, 0 14px 30px -22px rgb(180 35 24 / 0.45); }
+  .service--urgent .disc { background: radial-gradient(circle at 35% 28%, #d8473a 0%, #a01f15 60%, #6e140d 100%); box-shadow: 0 0 0 3px var(--blanco), 0 0 0 5px #f6d1cc, 0 8px 18px -8px rgb(110 20 13 / 0.5); }
+
+  .service__body { display: grid; gap: 0.2rem; min-width: 0; }
+  .service h3 { font-size: 1.1875rem; line-height: 1.2; }
+  .service__note { font-weight: 600; color: var(--pizarra); font-size: 0.95em; }
+  .service__body p { font-size: 0.9375rem; line-height: 1.4; color: var(--pizarra); }
+  .service__link {
+    justify-self: start; margin-top: 0.2rem; font: 600 0.9375rem/1.4 var(--font-display);
+    color: var(--azul); text-decoration: underline; text-decoration-thickness: 1.5px;
   }
-  details[open] summary::after { rotate: 225deg; }
-  .t-name { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
-  .t-summary { color: var(--pizarra); font-size: var(--step-small); }
-  .t-body { display: grid; gap: 1.25rem; justify-items: start; padding-bottom: 1.5rem; }
-  @media (min-width: 64rem) {
-    .family { grid-template-columns: 18rem 1fr; gap: 3rem; }
+  .service__link:hover { color: var(--marino); }
+  .service__link--urgent { color: var(--urgencia); }
+
+  .price {
+    justify-self: end; padding: 0.45rem 0.8rem; border-radius: 10px;
+    background: var(--grad-precio); color: var(--blanco);
+    font: 700 1.3125rem/1 var(--font-display); letter-spacing: 0.01em; white-space: nowrap;
+    box-shadow: 0 6px 14px -8px rgb(11 79 168 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .price__cur { font-size: 0.7em; font-weight: 600; letter-spacing: 0.04em; }
+  .price--ask { font-size: 0.9375rem; line-height: 1.15; text-align: center; max-width: 6.5rem; white-space: normal; padding-block: 0.4rem; }
+
+  .services__motto { margin: 3rem auto 0; text-align: center; font: 600 clamp(1.25rem, 2.5vw, 1.6rem)/1.3 var(--font-display); color: var(--marino); max-width: none; }
+  .services__motto .script { color: var(--azul); font-size: 1.15em; }
+
+  @media (max-width: 29.99rem) {
+    .service { grid-template-columns: auto 1fr; }
+    .price { grid-column: 2; justify-self: start; }
+  }
+  @media (min-width: 56rem) {
+    .services__head { grid-template-columns: 1fr auto; align-items: end; }
+    .services__grid { grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; }
   }
 </style>
