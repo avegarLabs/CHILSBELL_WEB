@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "(cd /tmp && npm install --prefix /tmp/npm-12 --no-save --no-audit --no-fund npm@12.2.3) && /tmp/npm-12/node_modules/.bin/npm ci",
+  "buildCommand": "/tmp/npm-12/node_modules/.bin/npm run build",
+  "outputDirectory": "dist"
+}
